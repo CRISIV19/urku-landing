@@ -124,11 +124,6 @@
     .plan-notes li { margin-bottom: 8px; break-inside: avoid; }
 
     /* Pagos */
-    .pay-list { list-style: none; border-top: 1px solid var(--ink); }
-    .pay-list li { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .pay-list img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
-    .pay-list strong { display: block; }
-    .pay-list span { font-size: 15px; color: var(--muted); }
 
     /* Nosotros */
     .about-intro { font-size: 19px; color: var(--muted); }
@@ -158,6 +153,9 @@
     footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 15px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 40px; }
     .footer-about p { color: var(--muted); margin-top: 16px; max-width: 34ch; }
+    .libro { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; font-weight: 700; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+    .libro img { width: 64px; height: auto; }
+    .libro:hover { border-color: var(--ink); box-shadow: 0 8px 18px rgba(12,16,13,.08); }
     footer h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
     footer .col a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 8px; overflow-wrap: anywhere; }
     footer .col a:hover, .footer-bottom a:hover { color: var(--ink); text-decoration: underline; }
@@ -176,6 +174,70 @@
     .qr-modal .btn { width: 100%; }
     .qr-mail { margin: 12px 0 0 !important; text-align: center; font-size: 14px !important; }
 
+    /* Métodos de pago */
+    .hero-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+    .hero-pay span { display: flex; align-items: center; gap: 8px; }
+    .hero-pay > span:first-child { font-weight: 500; color: var(--muted); }
+    .hero-pay img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+    .pay-head { text-align: center; max-width: 620px; margin: 0 auto; }
+    .pay-head .lead { margin: 14px auto 0; }
+    .pay-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .pay-grid li { border: 1px solid var(--line); border-radius: 16px; padding: 36px 24px; text-align: center; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .pay-grid img { width: 112px; height: 112px; object-fit: contain; border-radius: 22px; margin: 0 auto 20px; display: block; transition: transform .3s; }
+    .pay-grid h3 { font-size: 22px; margin-bottom: 6px; }
+    .pay-grid p { color: var(--muted); font-size: 16px; }
+
+    /* Soporte */
+    .help { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+    .help-main { position: relative; overflow: hidden; background: var(--dark); color: #fff; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; align-items: flex-start; }
+    .help-main > * { position: relative; }
+    .help-label { font-size: 15px; font-weight: 600; color: var(--green); }
+    .help-number { font-size: clamp(30px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.02em; margin: 8px 0 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .help-main p { color: #B9C1BA; font-size: 16px; max-width: 40ch; margin-bottom: 28px; }
+    .help-list { list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .help-list li + li { border-top: 1px solid var(--line); }
+    .help-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; text-decoration: none; height: 100%; transition: background-color .2s, box-shadow .2s; }
+    .help-list strong { display: block; font-weight: 700; }
+    .help-list span span { display: block; font-size: 15px; color: var(--muted); }
+    .help-list i { font-style: normal; font-size: 20px; color: var(--muted); transition: transform .2s, color .2s; }
+    .help-list a:hover { background: #F1FAEC; box-shadow: inset 3px 0 0 var(--green); }
+    .help-list a:hover i { transform: translateX(6px); color: var(--green-ink); }
+    #descargar { border-top: 1px solid var(--line); }
+
+    /* Efectos con el cursor */
+    .photo { overflow: hidden; border-radius: 12px; }
+    .photo img { border-radius: 0 !important; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .btn { transition: background-color .2s, transform .2s, box-shadow .2s; }
+    .nav-links a:not(.btn) { position: relative; padding: 6px 0; }
+    .nav-links a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+    .row, .drivers li, .soon article, tbody tr { transition: background-color .2s, padding .2s, transform .25s, box-shadow .25s, border-color .25s; }
+    .steps li, .columns > div { position: relative; }
+    .steps li::after, .columns > div::after { content: ''; position: absolute; left: 0; top: -2px; height: 3px; width: 0; background: var(--green); transition: width .35s; }
+    .drivers, .help-main { position: relative; }
+    .drivers::before, .help-main::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99,215,42,.13), transparent 70%); }
+    .drivers > .wrap { position: relative; }
+    .tilt { transition: transform .25s ease-out; will-change: transform; }
+
+    @media (hover: hover) {
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(12,16,13,.18); }
+      .nav-links a:not(.btn):hover::after { transform: scaleX(1); }
+      .photo:hover img { transform: scale(1.06); }
+      .row:hover { background: #fff; padding-left: 16px; padding-right: 16px; box-shadow: inset 3px 0 0 var(--green); }
+      .row:hover h3 { color: var(--green-ink); }
+      .steps li:hover::after, .columns > div:hover::after { width: 100%; }
+      tbody tr:hover { background: #F1FAEC; }
+      tbody tr:hover td.fee { color: var(--green-ink); }
+      .pay-grid li:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 18px 36px rgba(12,16,13,.10); }
+      .pay-grid li:hover img { transform: scale(1.08); }
+      .drivers li:hover { padding-left: 14px; box-shadow: inset 3px 0 0 var(--green); }
+      .drivers:hover::before, .help-main:hover::before { opacity: 1; }
+      .soon article:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 16px 32px rgba(12,16,13,.08); }
+    }
+
+    /* Aparición suave al bajar (solo si el navegador ejecuta el script) */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
     @media (max-width: 1080px) {
       .nav-links { display: none; }
       .nav-toggle { display: block; }
@@ -185,6 +247,11 @@
       .block { padding: 64px 0; }
       .hero { padding: 40px 0 64px; }
       .hero-grid, .split, .drivers-grid, .story { grid-template-columns: 1fr; gap: 40px; }
+      .help { grid-template-columns: 1fr; }
+      .pay-grid { grid-template-columns: 1fr; gap: 16px; }
+      .hero-pay > span:first-child { flex-basis: 100%; }
+      .help-main { padding: 28px; }
+      .help-list a { padding: 18px 20px; }
       .hero-photo img, .drivers-photo img { aspect-ratio: 4 / 3; }
       .steps { grid-template-columns: 1fr 1fr; }
       .columns { grid-template-columns: 1fr; gap: 24px; }
@@ -201,7 +268,10 @@
       td.fee { font-size: 18px; }
       .footer-grid { grid-template-columns: 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -220,6 +290,7 @@
         <a href="#pagos">Pagos</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#proximamente">Próximamente</a>
+        <a href="#soporte">Soporte</a>
         <a href="#descargar" class="btn">La app</a>
       </nav>
       <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false" aria-controls="mobileMenu">
@@ -234,6 +305,7 @@
       <a href="#pagos" onclick="toggleMenu()">Pagos</a>
       <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
       <a href="#proximamente" onclick="toggleMenu()">Próximamente</a>
+      <a href="#soporte" onclick="toggleMenu()">Soporte</a>
       <a href="#descargar" onclick="toggleMenu()">La app</a>
     </nav>
   </header>
@@ -255,8 +327,9 @@
             </a>
           </div>
           <p class="note">Pucallpa, Ucayali. La app todavía no está en las tiendas.</p>
+          <a href="#pagos" class="hero-pay"><span>Paga con</span><span><img src="img/pago-efectivo.png?v=1" alt="" width="34" height="34" />Efectivo</span><span><img src="img/pago-yape.png?v=1" alt="" width="34" height="34" />Yape</span><span><img src="img/pago-plin.png?v=1" alt="" width="34" height="34" />Plin</span></a>
         </div>
-        <div class="hero-photo">
+        <div class="hero-photo photo tilt">
           <img src="img/conductor_motokar.jpg" alt="Conductor de mototaxi en una calle de Pucallpa" width="800" height="1095" />
         </div>
       </div>
@@ -276,14 +349,28 @@
         </div>
         <div class="duo">
           <figure>
-            <img src="img/conductor_carga.jpg" alt="Repartidor ordenando cajas en un vehículo de carga" loading="lazy" width="800" height="1200" />
+            <div class="photo"><img src="img/conductor_carga.jpg" alt="Repartidor ordenando cajas en un vehículo de carga" loading="lazy" width="800" height="1200" /></div>
             <figcaption>Carga</figcaption>
           </figure>
           <figure>
-            <img src="img/entrega_paquete.jpg" alt="Entrega de un paquete en la puerta de una casa" loading="lazy" width="800" height="1199" />
+            <div class="photo"><img src="img/entrega_paquete.jpg" alt="Entrega de un paquete en la puerta de una casa" loading="lazy" width="800" height="1199" /></div>
             <figcaption>Encomiendas</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section id="pagos" class="block">
+      <div class="wrap">
+        <div class="pay-head">
+          <h2>Métodos de pago</h2>
+          <p class="lead">Pagas al terminar el viaje, directo al conductor. KarreraVa no cobra ni guarda ese dinero.</p>
+        </div>
+        <ul class="pay-grid">
+          <li><img src="img/pago-efectivo.png?v=1" alt="" width="112" height="112" loading="lazy" /><h3>Efectivo</h3><p>Paga en soles al llegar a tu destino.</p></li>
+          <li><img src="img/pago-yape.png?v=1" alt="" width="112" height="112" loading="lazy" /><h3>Yape</h3><p>Yapea al conductor desde tu celular.</p></li>
+          <li><img src="img/pago-plin.png?v=1" alt="" width="112" height="112" loading="lazy" /><h3>Plin</h3><p>Envía el pago con Plin desde la app de tu banco.</p></li>
+        </ul>
       </div>
     </section>
 
@@ -325,7 +412,7 @@
           <button type="button" class="btn btn-green" onclick="openQrModal()">Registrarme como conductor</button>
           <p class="note">Al registrarte en la app, selecciona «Soy conductor».</p>
         </div>
-        <div class="drivers-photo">
+        <div class="drivers-photo photo">
           <img src="img/conductor_auto.jpg" alt="Conductor sonriendo al volante de su auto" loading="lazy" width="800" height="533" />
         </div>
       </div>
@@ -353,20 +440,6 @@
           <li>Con cualquier plan, tu perfil muestra la insignia del plan.</li>
           <li>Sin plan, semanal o mensual, la comisión sale de tu saldo.</li>
           <li>Con el Plan Anual recibes viajes aunque no tengas saldo.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="pagos" class="block">
-      <div class="wrap split">
-        <div>
-          <h2>Pagas como prefieras</h2>
-          <p class="lead">El pago va directo del pasajero al conductor, al terminar el viaje.</p>
-        </div>
-        <ul class="pay-list">
-          <li><img src="efectivo.png" alt="" loading="lazy" /><div><strong>Efectivo</strong><span>Siempre disponible</span></div></li>
-          <li><img src="yape.png" alt="" loading="lazy" /><div><strong>Yape</strong><span>Desde tu celular</span></div></li>
-          <li><img src="plin.png" alt="" loading="lazy" /><div><strong>Plin</strong><span>Desde tu celular</span></div></li>
         </ul>
       </div>
     </section>
@@ -421,7 +494,28 @@
       </div>
     </section>
 
-    <section id="descargar" class="block soft">
+    <section id="soporte" class="block soft">
+      <div class="wrap">
+        <h2>Soporte</h2>
+        <p class="lead" style="margin-top:16px">Atendemos por WhatsApp a pasajeros y conductores.</p>
+        <div class="help">
+          <div class="help-main">
+            <span class="help-label">WhatsApp de KarreraVa</span>
+            <div class="help-number">+51 989 839 648</div>
+            <p>Cuéntanos qué pasó. Te responde nuestro asistente y, si hace falta, pasa tu caso a una persona del equipo.</p>
+            <a class="btn btn-green" href="https://wa.me/51989839648?text=Hola%2C%20necesito%20ayuda%20con%20KarreraVa." target="_blank" rel="noopener">Abrir WhatsApp</a>
+          </div>
+          <ul class="help-list">
+            <li><a href="https://wa.me/51989839648?text=Hola%2C%20soy%20pasajero%20y%20necesito%20ayuda."><span><strong>Soy pasajero</strong><span>Viajes, pagos y tu cuenta</span></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://wa.me/51989839648?text=Hola%2C%20soy%20conductor%20y%20necesito%20ayuda."><span><strong>Soy conductor</strong><span>Registro, documentos, saldo y planes</span></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="reclamaciones.html"><span><strong>Libro de Reclamaciones</strong><span>Presenta una queja o un reclamo formal</span></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="eliminar-cuenta.html"><span><strong>Eliminar mi cuenta</strong><span>Cómo pedirlo y qué datos se borran</span></span><i aria-hidden="true">→</i></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargar" class="block">
       <div class="wrap download-row">
         <div>
           <h2>KarreraVa, muy pronto</h2>
@@ -451,6 +545,7 @@
           </a>
           <p>Plataforma de transporte para Pucallpa y la región Ucayali, Perú.</p>
           <p>Jr. Inmaculada s/n, Pucallpa, Ucayali, Perú</p>
+          <a class="libro" href="reclamaciones.html"><img src="img/libro.png?v=1" alt="" width="64" height="30" /><span>Libro de Reclamaciones</span></a>
         </div>
         <div class="col">
           <h4>Empresa</h4>
@@ -467,7 +562,9 @@
         </div>
         <div class="col">
           <h4>Soporte</h4>
-          <a href="mailto:karreravaperu@gmail.com">karreravaperu@gmail.com</a>
+          <a href="#soporte">Centro de soporte</a>
+          <a href="https://wa.me/51989839648?text=Hola%2C%20necesito%20ayuda%20con%20KarreraVa." target="_blank" rel="noopener">WhatsApp +51 989 839 648</a>
+          <a href="eliminar-cuenta.html">Eliminar mi cuenta</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -487,8 +584,8 @@
       <img src="icon.png?v=2" alt="" class="qr-logo" />
       <h3 id="qrTitle">Muy pronto en Google Play</h3>
       <p>La app todavía no está en la tienda. Si quieres registrarte como conductor, escríbenos.</p>
-      <a class="btn" href="mailto:karreravaperu@gmail.com?subject=Quiero%20ser%20conductor">Escribirnos por correo</a>
-      <p class="qr-mail">karreravaperu@gmail.com</p>
+      <a class="btn" href="https://wa.me/51989839648?text=Quiero%20ser%20conductor" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+      <p class="qr-mail">+51 989 839 648</p>
     </div>
   </div>
 
@@ -510,6 +607,36 @@
     }
     overlay.addEventListener('click', e => { if (e.target === overlay) closeQrModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQrModal(); });
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!calm && matchMedia('(hover: hover)').matches) {
+      // Luz suave que sigue al cursor en los fondos oscuros.
+      document.querySelectorAll('.drivers, .help-main').forEach(box => {
+        box.addEventListener('mousemove', e => {
+          const r = box.getBoundingClientRect();
+          box.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          box.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+      // La foto de la portada se inclina un poco hacia el cursor.
+      document.querySelectorAll('.tilt').forEach(box => {
+        box.addEventListener('mousemove', e => {
+          const r = box.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - .5;
+          const y = (e.clientY - r.top) / r.height - .5;
+          box.style.transform = 'perspective(900px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+        });
+        box.addEventListener('mouseleave', () => { box.style.transform = ''; });
+      });
+    }
+
+    if (!calm && 'IntersectionObserver' in window) {
+      const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); watcher.unobserve(entry.target); }
+      }), { rootMargin: '0px 0px -60px 0px' });
+      document.querySelectorAll('section:not(.hero) > .wrap').forEach(el => { el.classList.add('reveal'); watcher.observe(el); });
+    }
   </script>
 </body>
 </html>

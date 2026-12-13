@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <link rel="stylesheet" href="legal.css?v=1" />
+  <link rel="stylesheet" href="legal.css?v=2" />
 </head>
 <body>
 
@@ -90,13 +90,13 @@
     <div class="form-row cols2" style="margin-bottom:16px">
       <div class="form-group" id="g-nombre">
         <label>Nombre completo *</label>
-        <input class="form-input" id="nombre" type="text" placeholder="Como aparece en tu DNI" />
+        <input class="form-input" id="nombre" type="text" maxlength="100" placeholder="Como aparece en tu DNI" />
         <span class="error-msg">Campo requerido</span>
       </div>
       <div class="form-group" id="g-dni">
-        <label>DNI *</label>
-        <input class="form-input" id="dni" type="text" inputmode="numeric" maxlength="8" placeholder="12345678" />
-        <span class="error-msg">DNI debe tener 8 dígitos</span>
+        <label for="dni">DNI o carné de extranjería *</label>
+        <input class="form-input" id="dni" type="text" maxlength="12" placeholder="12345678" />
+        <span class="error-msg">Revisa el número de documento</span>
       </div>
     </div>
     <div class="form-row cols2">
@@ -108,7 +108,43 @@
       <div class="form-group" id="g-email">
         <label>Correo electrónico *</label>
         <span class="hint">Te enviaremos la respuesta a este correo</span>
-        <input class="form-input" id="email" type="email" placeholder="ejemplo@correo.com" />
+        <input class="form-input" id="email" type="email" maxlength="100" placeholder="ejemplo@correo.com" />
+        <span class="error-msg">Revisa el correo</span>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:16px">
+      <div class="form-group" id="g-domicilio">
+        <label for="domicilio">Domicilio *</label>
+        <input class="form-input" id="domicilio" type="text" maxlength="200" placeholder="Calle, número, distrito" />
+        <span class="error-msg">Escribe tu domicilio</span>
+      </div>
+    </div>
+    <label class="check" style="margin-top:16px"><input type="checkbox" id="menorDeEdad" /><span>Soy menor de edad</span></label>
+    <div id="apoderadoBox" hidden>
+      <p class="form-sub">Datos del padre, madre o representante</p>
+      <div class="form-row cols2" style="margin-bottom:16px">
+      <div class="form-group" id="g-apoderadoNombre">
+        <label for="apoderadoNombre">Nombre completo *</label>
+        <input class="form-input" id="apoderadoNombre" type="text" maxlength="100" />
+        <span class="error-msg">Campo requerido</span>
+      </div>
+      <div class="form-group" id="g-apoderadoDomicilio">
+        <label for="apoderadoDomicilio">Domicilio *</label>
+        <input class="form-input" id="apoderadoDomicilio" type="text" maxlength="200" />
+        <span class="error-msg">Escribe el domicilio</span>
+      </div>
+      </div>
+      <div class="form-row cols2">
+      <div class="form-group" id="g-apoderadoCelular">
+        <label for="apoderadoCelular">Celular *</label>
+        <input class="form-input" id="apoderadoCelular" type="text" inputmode="numeric" maxlength="9" />
+        <span class="error-msg">Celular debe tener 9 dígitos</span>
+      </div>
+      <div class="form-group" id="g-apoderadoEmail">
+        <label for="apoderadoEmail">Correo electrónico *</label>
+        <input class="form-input" id="apoderadoEmail" type="email" maxlength="100" />
+        <span class="error-msg">Revisa el correo</span>
+      </div>
       </div>
     </div>
   </div>
@@ -125,6 +161,26 @@
           <option value="Reclamo">Reclamo (afectación económica o contractual)</option>
         </select>
         <span class="error-msg">Selecciona el tipo</span>
+      </div>
+    </div>
+    <div class="form-row cols2" style="margin-bottom:16px">
+      <div class="form-group" id="g-servicio">
+        <label for="servicio">Servicio contratado *</label>
+        <select class="form-select" id="servicio">
+          <option value="">Seleccionar...</option>
+          <option>Viaje en mototaxi</option>
+          <option>Viaje en auto</option>
+          <option>Servicio de carga</option>
+          <option>Envío en moto</option>
+          <option>Plan o recarga de conductor</option>
+          <option>Aplicación o cuenta</option>
+        </select>
+        <span class="error-msg">Selecciona el servicio</span>
+      </div>
+      <div class="form-group" id="g-monto">
+        <label for="monto">Monto reclamado (S/), si aplica</label>
+        <input class="form-input" id="monto" type="text" inputmode="decimal" maxlength="9" placeholder="0.00" />
+        <span class="error-msg">Solo números, por ejemplo 12.50</span>
       </div>
     </div>
     <div class="form-row" style="margin-bottom:16px">
@@ -148,7 +204,7 @@
       <div class="form-group">
         <label>ID del viaje</label>
         <span class="hint">Si aplica — encuéntralo en el historial de la app</span>
-        <input class="form-input" id="tripId" type="text" placeholder="ej. aBC12defGH" />
+        <input class="form-input" id="tripId" type="text" maxlength="60" placeholder="ej. aBC12defGH" />
       </div>
     </div>
     <div class="form-group" id="g-detalle">
@@ -176,13 +232,13 @@
     </div>
   </div>
 
-  <div id="g-terminos" style="margin-bottom:16px">
-    <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--text)">
-      <input type="checkbox" id="chkTerminos" style="width:16px;height:16px;margin-top:2px;accent-color:var(--green);cursor:pointer;flex-shrink:0" />
-      <span>He leído y acepto los <a href="/terminos" target="_blank" style="color:var(--green);text-decoration:underline">Términos y Condiciones</a> y la <a href="/privacidad" target="_blank" style="color:var(--green);text-decoration:underline">Política de Privacidad</a> de KarreraVa.</span>
-    </label>
-    <span id="errTerminos" style="font-size:11px;color:var(--red);display:none;margin-top:4px;display:none">Debes aceptar los términos para continuar.</span>
+  <div id="g-conforme" style="margin-bottom:16px">
+    <label class="check"><input type="checkbox" id="chkConforme" /><span>Confirmo que mis datos y lo que cuento en esta hoja son correctos. Esta marca reemplaza mi firma.</span></label>
+    <span id="errConforme" class="check-error" hidden>Marca la casilla para enviar.</span>
+    <p class="legal-note">Presentar un reclamo o una queja aquí no impide acudir a otras vías de solución de controversias, ni es requisito previo para denunciar ante el Indecopi. Tratamos tus datos según la <a href="/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</p>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
   </div>
+  <p id="formError" class="check-error" role="alert" hidden></p>
 
   <button class="btn-submit" id="btnSubmit" onclick="submitReclamo()">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -197,13 +253,13 @@
     <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
   </div>
   <h2>Reclamo registrado</h2>
-  <p>Tu reclamo fue enviado correctamente a KarreraVa. Hemos registrado tu solicitud con el siguiente número de ticket.</p>
+  <p>Tu reclamo fue enviado correctamente a KarreraVa. Hemos registrado tu solicitud con el siguiente número.</p>
   <div class="ticket-box" id="ticketBox"></div>
   <p style="font-size:13px; color:var(--muted)">Responderemos al correo o celular que indicaste en un plazo máximo de <strong style="color:var(--text)">15 días hábiles</strong>.</p>
   <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
     <button onclick="descargarConstancia()" class="btn-pdf">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      Descargar constancia PDF
+      Descargar mi hoja en PDF
     </button>
     <a href="/" class="btn-home">Volver al inicio</a>
   </div>
@@ -211,8 +267,8 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp }
-    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFunctions, httpsCallable }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAj41rEIMAypb0na80zIeXvLCn9AkmU-q0",
@@ -223,7 +279,7 @@
     appId: "1:631156762289:web:c3a9887a3890e3cada2490",
   };
   const app = initializeApp(firebaseConfig);
-  const db  = getFirestore(app);
+  const enviarReclamo = httpsCallable(getFunctions(app, 'southamerica-east1'), 'enviarReclamo');
 
   // Contador de caracteres
   document.getElementById('detalle').addEventListener('input', function() {
@@ -240,90 +296,97 @@
     });
   };
 
+  const value = id => document.getElementById(id).value.trim();
+  const isEmail = v => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(v);
+  const isPhone = v => /^\d{9}$/.test(v);
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const minor = document.getElementById('menorDeEdad');
+  minor.addEventListener('change', () => {
+    document.getElementById('apoderadoBox').hidden = !minor.checked;
+  });
+
   function validate() {
-    let ok = true;
-    const required = [
-      { id: 'nombre',  gid: 'g-nombre',  check: v => v.trim().length >= 3 },
-      { id: 'dni',     gid: 'g-dni',     check: v => /^\d{8}$/.test(v.trim()) },
-      { id: 'celular', gid: 'g-celular', check: v => /^\d{9}$/.test(v.trim()) },
-      { id: 'email',   gid: 'g-email',   check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
-      { id: 'tipo',    gid: 'g-tipo',    check: v => v !== '' },
-      { id: 'motivo',  gid: 'g-motivo',  check: v => v !== '' },
-      { id: 'detalle', gid: 'g-detalle', check: v => v.trim().length >= 30 },
-      { id: 'pedido',  gid: 'g-pedido',  check: v => v !== '' },
-    ];
-    required.forEach(r => {
-      const el = document.getElementById(r.id);
-      const g  = document.getElementById(r.gid);
-      if (!r.check(el.value)) {
-        g.classList.add('has-error'); ok = false;
-      } else {
-        g.classList.remove('has-error');
-      }
+    const rules = {
+      nombre: v => v.length >= 3,
+      dni: v => /^(\d{8}|[A-Za-z0-9]{9,12})$/.test(v),
+      celular: isPhone,
+      email: isEmail,
+      domicilio: v => v.length >= 5,
+      tipo: v => v !== '',
+      servicio: v => v !== '',
+      motivo: v => v !== '',
+      monto: v => v === '' || /^\d{1,6}([.,]\d{1,2})?$/.test(v),
+      detalle: v => v.length >= 30,
+      pedido: v => v !== '',
+    };
+    if (minor.checked) {
+      rules.apoderadoNombre = v => v.length >= 3;
+      rules.apoderadoDomicilio = v => v.length >= 5;
+      rules.apoderadoCelular = isPhone;
+      rules.apoderadoEmail = isEmail;
+    }
+    let first = null;
+    Object.entries(rules).forEach(([id, check]) => {
+      const ok = check(value(id));
+      document.getElementById('g-' + id).classList.toggle('has-error', !ok);
+      if (!ok && !first) first = document.getElementById(id);
     });
-    return ok;
+    if (first) first.focus();
+    return !first;
   }
 
   window.submitReclamo = async function() {
+    const formError = document.getElementById('formError');
+    formError.hidden = true;
     if (!validate()) return;
-    const chk = document.getElementById('chkTerminos');
-    const errT = document.getElementById('errTerminos');
+    const chk = document.getElementById('chkConforme');
+    document.getElementById('errConforme').hidden = chk.checked;
     if (!chk.checked) {
-      errT.style.display = 'block';
       chk.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    errT.style.display = 'none';
 
     const btn = document.getElementById('btnSubmit');
+    const label = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = 'Enviando...';
 
-    const now    = new Date();
-    const ticket = 'REC-' + now.getFullYear() +
-      String(now.getMonth()+1).padStart(2,'0') +
-      String(now.getDate()).padStart(2,'0') + '-' +
-      Math.random().toString(36).substring(2,6).toUpperCase();
-
-    const data = {
-      ticket,
-      nombre:  document.getElementById('nombre').value.trim(),
-      dni:     document.getElementById('dni').value.trim(),
-      celular: document.getElementById('celular').value.trim(),
-      email:   document.getElementById('email').value.trim(),
-      tipo:    document.getElementById('tipo').value,
-      motivo:  document.getElementById('motivo').value,
-      tripId:  document.getElementById('tripId').value.trim(),
-      detalle: document.getElementById('detalle').value.trim(),
-      pedido:  document.getElementById('pedido').value,
-      status:  'pendiente',
-      createdAt: serverTimestamp(),
-      source:  'web',
-    };
+    const data = {};
+    ['nombre', 'dni', 'celular', 'email', 'domicilio', 'tipo', 'servicio', 'motivo',
+     'monto', 'tripId', 'detalle', 'pedido', 'website'].forEach(id => data[id] = value(id));
+    if (data.monto) data.monto = Number(data.monto.replace(',', '.')).toFixed(2);
+    data.conforme = true;
+    data.menorDeEdad = minor.checked;
+    if (minor.checked) {
+      data.apoderado = {
+        nombre: value('apoderadoNombre'), domicilio: value('apoderadoDomicilio'),
+        celular: value('apoderadoCelular'), email: value('apoderadoEmail'),
+      };
+    }
 
     try {
-      await addDoc(collection(db, 'reclamaciones'), data);
+      const { data: result } = await enviarReclamo(data);
+      window._reclamoData = { ...data, ticket: result.ticket, fecha: result.fecha };
 
       // Mostrar pantalla de éxito
       document.getElementById('formWrap').style.display = 'none';
       document.querySelector('.hero').style.display = 'none';
       document.querySelector('.empresa-card').style.display = 'none';
 
-      const box = document.getElementById('ticketBox');
-      box.innerHTML = `
-        <div class="t-row"><span class="t-label">N.° Ticket</span><strong>${ticket}</strong></div>
-        <div class="t-row"><span class="t-label">Reclamante</span><span>${data.nombre}</span></div>
-        <div class="t-row"><span class="t-label">Tipo</span><span>${data.tipo}</span></div>
-        <div class="t-row"><span class="t-label">Motivo</span><span>${data.motivo}</span></div>
-        <div class="t-row"><span class="t-label">Fecha</span><span>${now.toLocaleDateString('es-PE', {day:'2-digit',month:'long',year:'numeric'})}</span></div>
-      `;
-      window._reclamoData = { ...data, fecha: now.toLocaleDateString('es-PE', {day:'2-digit',month:'long',year:'numeric'}) };
+      document.getElementById('ticketBox').innerHTML = [
+        ['N.° de hoja', result.ticket], ['Reclamante', data.nombre], ['Tipo', data.tipo],
+        ['Motivo', data.motivo], ['Fecha', result.fecha],
+      ].map(([k, v]) => `<div class="t-row"><span class="t-label">${k}</span><span>${esc(v)}</span></div>`).join('');
       document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo(0, 0);
     } catch(e) {
       console.error(e);
       btn.disabled = false;
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Enviar reclamo formal';
-      alert('Ocurrió un error al enviar. Por favor intenta de nuevo o contáctanos por WhatsApp.');
+      btn.innerHTML = label;
+      const known = e.code === 'functions/invalid-argument' || e.code === 'functions/resource-exhausted';
+      formError.textContent = known ? e.message
+        : 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp al +51 989 839 648.';
+      formError.hidden = false;
     }
   };
   window.descargarConstancia = function() {
@@ -360,7 +423,7 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
     doc.setTextColor(...BLACK);
-    doc.text('Constancia de Reclamacion', L, y);
+    doc.text('Hoja de Reclamacion', L, y);
     y += 5;
 
     // Green underline
@@ -373,7 +436,7 @@
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(...GRAY);
-    doc.text(`N. de Ticket: ${d.ticket}`, L, y);
+    doc.text(`N. ${d.ticket}`, L, y);
     doc.text(`Fecha: ${d.fecha}`, R, y, { align: 'right' });
     y += 8;
 
@@ -391,9 +454,16 @@
     doc.text(noticeLines, L + 2, y + 3.5);
     y += 14;
 
+    // Pasa a otra hoja si no entra
+    const ensure = (h) => { if (y + h > 285) { doc.addPage(); y = 16; } };
+
     // Row helper
     const row = (label, value, isShaded) => {
-      const rh = 7;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      const lines = doc.splitTextToSize(String(value || '—'), CW - 42);
+      const rh = 7 + (lines.length - 1) * 4;
+      ensure(rh);
       if (isShaded) { doc.setFillColor(...LIGHT); doc.rect(L, y, CW, rh, 'F'); }
       doc.setDrawColor(...BORDER);
       doc.setLineWidth(0.2);
@@ -405,13 +475,14 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(...BLACK);
-      doc.text(String(value || '—'), L + 38, y + 4.8);
+      doc.text(lines, L + 38, y + 4.8);
       y += rh;
     };
 
     // Section header helper
     const sectionTitle = (title) => {
-      y += 3;
+      ensure(20);
+      y += 6;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
       doc.setTextColor(...GRAY);
@@ -428,17 +499,29 @@
     row('DNI', d.dni, true);
     row('Celular', d.celular, false);
     row('Correo', d.email, true);
+    row('Domicilio', d.domicilio, false);
+    if (d.menorDeEdad) {
+      row('Apoderado', d.apoderado.nombre, true);
+      row('Domicilio apod.', d.apoderado.domicilio, false);
+      row('Contacto apod.', d.apoderado.celular + '  ' + d.apoderado.email, true);
+    }
 
     sectionTitle('Datos del reclamo');
     row('Tipo', d.tipo, false);
+    row('Servicio', d.servicio, true);
+    row('Monto reclamado', d.monto ? 'S/ ' + d.monto : '—', false);
     row('Motivo', d.motivo, true);
     if (d.tripId) row('ID de viaje', d.tripId, false);
     row('Lo que solicita', d.pedido, !d.tripId);
 
     sectionTitle('Detalle del reclamo');
     doc.setFillColor(...LIGHT);
-    const detalleLines = doc.splitTextToSize(d.detalle || '—', CW - 6);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    const detalleLines = doc.splitTextToSize(d.detalle || '—', CW - 8);
     const detalleH = Math.max(12, detalleLines.length * 4.5 + 4);
+    ensure(detalleH);
+    doc.setFillColor(...LIGHT);
     doc.roundedRect(L, y, CW, detalleH, 2, 2, 'F');
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
@@ -452,7 +535,14 @@
     row('Nombre Comercial', 'KarreraVa', false);
     row('Domicilio Fiscal', 'Pucallpa, Ucayali, Peru', true);
 
+    ensure(40);
+    sectionTitle('Acciones adoptadas por el proveedor');
+    doc.setDrawColor(...BORDER);
+    doc.rect(L, y, CW, 22);
+    y += 24;
+
     // Footer
+    ensure(26);
     y += 6;
     doc.setDrawColor(...BORDER);
     doc.setLineWidth(0.3);
@@ -464,6 +554,8 @@
     doc.text(`Documento generado el ${new Date().toLocaleString('es-PE')} desde karrerava.com/reclamaciones`, L, y);
     y += 3.5;
     doc.text('Este documento es una constancia del registro de tu reclamo. Guardalo como comprobante.', L, y);
+    y += 3.5;
+    doc.text(doc.splitTextToSize('Presentar un reclamo no impide acudir a otras vias de solucion de controversias ni es requisito previo para denunciar ante el Indecopi.', CW), L, y);
 
     doc.save(`Constancia-${d.ticket}.pdf`);
   };

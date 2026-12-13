@@ -116,6 +116,14 @@ footer a { color: var(--ink); }
 .btn-home { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid #C9CEC7; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .btn-home:hover { background: var(--soft); }
 
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
+.check-error { display: block; margin: 6px 0 12px; font-size: 14px; color: var(--red); }
+.form-sub { font-weight: 700; margin: 16px 0 12px; }
+.legal-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+[hidden] { display: none !important; }
+
 /* Eliminar cuenta */
 main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
 main h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 16px; }
