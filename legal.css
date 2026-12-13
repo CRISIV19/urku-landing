@@ -1,0 +1,133 @@
+/* Estilo común de términos, privacidad, reclamaciones y eliminar cuenta.
+   Mismos colores y letra que la portada (index.html). */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111512;
+  --line: #E2E5E0;
+  --soft: #F5F6F3;
+  --dark: #0C100D;
+  --text: #111512;
+  --muted: #565E58;
+  --border: #E2E5E0;
+  --card: #FFFFFF;
+  --green: #256B12;   /* verde oscuro: se lee bien sobre blanco */
+  --red: #C62828;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #fff; color: var(--ink); line-height: 1.65; min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Encabezado */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 max(24px, calc(50% - 536px));
+  background: #fff; border-bottom: 1px solid var(--line);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.nav-logo img { width: 40px !important; height: 40px !important; }
+.nav-logo-text { font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.nav-back { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav-back:hover { color: var(--ink); }
+
+/* Título de la página */
+.hero { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; }
+.hero h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 16px; }
+.hero .hero-eyebrow { color: var(--green); font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.hero-meta { font-size: 14px; }
+.hero-icon { width: 72px; height: 72px; margin-bottom: 20px; }
+.hero-icon img { width: 100%; height: 100%; object-fit: contain; }
+.hero-badge { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+/* Textos legales */
+.container { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.section { border-top: 1px solid var(--line); padding: 32px 0; }
+.section-number { color: var(--green); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.section h2 { font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 14px; }
+.section p, .section ul li { font-size: 16px; color: #343B36; }
+.section p { margin-bottom: 12px; }
+.section p:last-child { margin-bottom: 0; }
+.section ul { padding-left: 20px; margin-bottom: 12px; }
+.section ul li { margin-bottom: 6px; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.data-table th, .data-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); color: #343B36; }
+.data-table th { background: var(--soft); font-weight: 600; }
+.highlight-box { background: var(--soft); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 16px 20px; margin-top: 16px; }
+.highlight-box p { font-size: 15px; margin: 0; }
+
+footer { border-top: 1px solid var(--line); background: var(--soft); padding: 32px max(24px, calc(50% - 356px)); }
+footer p { font-size: 14px; color: var(--muted); }
+footer a { color: var(--ink); }
+
+/* Libro de reclamaciones */
+.empresa-card, .form-wrap { max-width: 760px; margin: 32px auto 0; padding: 0 24px; }
+.empresa-card-inner { border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.empresa-header { margin-bottom: 14px; }
+.empresa-header h2 { font-size: 18px; font-weight: 700; }
+.empresa-header p { font-size: 13px; color: var(--muted); }
+.empresa-divider { height: 1px; background: var(--line); margin-bottom: 16px; }
+.empresa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.empresa-item label { display: block; font-size: 13px; color: var(--muted); }
+.empresa-item span { font-size: 15px; font-weight: 600; }
+.ruc-copy { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.ruc-copy:hover { background: var(--soft); }
+.ley-notice { margin-top: 16px; padding: 12px 14px; background: #FFF7E6; border-left: 3px solid #C98A00; border-radius: 0 8px 8px 0; font-size: 14px; color: #6B4500; }
+
+.form-wrap { margin-bottom: 64px; }
+.form-section-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.form-card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+.form-row { display: grid; gap: 16px; }
+.form-row.cols2 { grid-template-columns: 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.form-group label { font-size: 14px; font-weight: 600; }
+.form-group .hint { font-size: 13px; color: var(--muted); margin-top: -2px; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 12px 14px; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #C9CEC7; border-radius: 8px; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
+.form-textarea { resize: vertical; min-height: 130px; }
+.char-count { font-size: 12px; color: var(--muted); text-align: right; }
+.error-msg { display: none; font-size: 13px; color: var(--red); }
+.form-group.has-error .form-input,
+.form-group.has-error .form-select,
+.form-group.has-error .form-textarea { border-color: var(--red); }
+.form-group.has-error .error-msg { display: block; }
+
+.btn-submit, .btn-pdf { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 24px; border: 0; border-radius: 8px; background: var(--dark); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.btn-submit:hover, .btn-pdf:hover { background: #2A312C; }
+.btn-submit:disabled { background: #D5D8D3; color: #6B716C; cursor: not-allowed; }
+.submit-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.success-screen { display: none; max-width: 480px; margin: 64px auto; padding: 0 24px; text-align: center; }
+.success-icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%; background: #EAF6E5; display: flex; align-items: center; justify-content: center; }
+.success-icon svg { width: 40px; height: 40px; fill: var(--green); }
+.success-screen h2 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+.success-screen p { color: var(--muted); margin-bottom: 8px; }
+.ticket-box { display: flex; flex-direction: column; gap: 6px; margin: 20px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; text-align: left; }
+.ticket-box .t-row { display: flex; gap: 8px; }
+.ticket-box .t-label { color: var(--muted); min-width: 90px; }
+.btn-home { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid #C9CEC7; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.btn-home:hover { background: var(--soft); }
+
+/* Eliminar cuenta */
+main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+main h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 16px; }
+main h2 { font-size: 21px; font-weight: 700; border-top: 1px solid var(--line); padding-top: 28px; margin: 32px 0 14px; }
+main p { margin-bottom: 12px; }
+main ol, main ul { padding-left: 22px; margin-bottom: 12px; }
+main li { margin-bottom: 6px; }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--dark); color: #fff; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #2A312C; }
+
+@media (max-width: 560px) {
+  .form-row.cols2, .empresa-grid { grid-template-columns: 1fr; }
+  .form-card, .empresa-card-inner { padding: 18px; }
+  .section table { display: block; overflow-x: auto; }
+}
